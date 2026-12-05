@@ -68,9 +68,10 @@ cd QuizMaster
 3. Open `index.html` in your browser.
 
 4. Start playing and explore the different quiz topics and difficulty levels!
-
 ## 🌐 Live Demo
 
-Coming Soon!
+🚀 **Try QuizMaster Online:**
 
-## 📸 Application
+[https://arahulroshan.github.io/Quiz-Master/](https://arahulroshan.github.io/Quiz-Master/)
+
+
