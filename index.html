@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030712">
+
+    <meta name="description" content="QuizMaster - Challenge your knowledge, complete quizzes, unlock achievements and earn certificates.">
+
+    <title>QuizMaster | Neon Quiz Arena</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-icon">⚡</span>
+            QUIZ<span>MASTER</span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#profile">Profile</a>
+            <a href="#levels">Levels</a>
+            <a href="#topics">Topics</a>
+            <a href="#achievements">Badges</a>
+        </nav>
+
+        <div class="nav-score">
+            🏆 <span id="totalPoints">0 XP</span>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- =================================
+             HERO SECTION
+        ================================== -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    ⚡ THE ULTIMATE KNOWLEDGE ARENA
+                </span>
+
+                <h1>
+                    CHALLENGE YOUR<br>
+                    <span>KNOWLEDGE</span>
+                </h1>
+
+                <p>
+                    Test your skills. Improve your knowledge.
+                    Unlock new levels and become a Quiz Champion.
+                </p>
+
+                <a href="#levels" class="primary-btn">
+                    START YOUR JOURNEY ↗
+                </a>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <h3>30</h3>
+                        <p>QUESTIONS</p>
+                    </div>
+
+                    <div>
+                        <h3>03</h3>
+                        <p>DIFFICULTY LEVELS</p>
+                    </div>
+
+                    <div>
+                        <h3>09</h3>
+                        <p>SUBJECT AREAS</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="hero-core">⚡</div>
+
+                <div class="floating-symbol symbol-one">
+                    {"</>"}
+                </div>
+
+                <div class="floating-symbol symbol-two">
+                    AI
+                </div>
+
+                <div class="floating-symbol symbol-three">
+                    01
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             PROFILE SECTION
+        ================================== -->
+        <section class="profile-section section" id="profile">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    YOUR PERSONAL SPACE
+                </span>
+
+                <h2>
+                    MY <span>PROFILE</span>
+                </h2>
+
+                <p>
+                    Track your learning journey and achievements.
+                </p>
+
+            </div>
+
+
+            <div class="profile-container">
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        ⚡
+                    </div>
+
+                    <div class="profile-info">
+
+                        <span class="profile-tag">
+                            QUIZMASTER PLAYER
+                        </span>
+
+                        <h2 id="displayName">
+                            Quiz Explorer
+                        </h2>
+
+                        <p id="profileRank">
+                            🌱 Beginner
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-edit">
+
+                    <label for="usernameInput">
+                        YOUR DISPLAY NAME
+                    </label>
+
+                    <div class="profile-input-group">
+
+                        <input
+                            type="text"
+                            id="usernameInput"
+                            placeholder="Enter your name"
+                            maxlength="25"
+                        >
+
+                        <button
+                            onclick="saveProfile()"
+                            class="profile-save-btn"
+                        >
+                            SAVE PROFILE
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-stats">
+
+                    <div class="profile-stat-card">
+                        <span>🏆</span>
+                        <h2 id="profileXP">0</h2>
+                        <p>Total XP</p>
+                    </div>
+
+                    <div class="profile-stat-card">
+                        <span>📝</span>
+                        <h2 id="profileQuizzes">0</h2>
+                        <p>Quizzes Played</p>
+                    </div>
+
+                    <div class="profile-stat-card">
+                        <span>🎯</span>
+                        <h2 id="profileAccuracy">0%</h2>
+                        <p>Accuracy</p>
+                    </div>
+
+                    <div class="profile-stat-card">
+                        <span>👑</span>
+                        <h2 id="profileBadges">0</h2>
+                        <p>Badges Earned</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             ACHIEVEMENTS SECTION
+        ================================== -->
+        <section
+            class="section achievements-section"
+            id="achievements"
+        >
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    YOUR MILESTONES
+                </span>
+
+                <h2>
+                    ACHIEVEMENTS <span>& BADGES</span>
+                </h2>
+
+                <p>
+                    Complete challenges and collect exclusive badges.
+                </p>
+
+            </div>
+
+
+            <div class="achievement-summary">
+
+                <span>🏅 BADGES COLLECTED</span>
+
+                <strong id="badgeProgress">
+                    0 / 6
+                </strong>
+
+            </div>
+
+
+            <div
+                class="achievement-grid"
+                id="achievementGrid"
+            >
+                <!-- Badges rendered by JavaScript -->
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             LEVELS SECTION
+        ================================== -->
+        <section class="section" id="levels">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    CHOOSE YOUR CHALLENGE
+                </span>
+
+                <h2>
+                    SELECT YOUR <span>LEVEL</span>
+                </h2>
+
+                <p>
+                    Complete each level to unlock the next challenge.
+                </p>
+
+            </div>
+
+
+            <div class="level-grid">
+
+
+                <!-- EASY -->
+                <article class="level-card easy">
+
+                    <div class="level-number">01</div>
+
+                    <span class="level-icon">🌱</span>
+
+                    <h3>EASY MODE</h3>
+
+                    <p>
+                        Start with the fundamentals.
+                    </p>
+
+                    <div class="level-details">
+
+                        <span>📝 5 Questions</span>
+
+                        <span>⏱ 15 sec / question</span>
+
+                    </div>
+
+                    <button
+                        onclick="startLevel('easy')"
+                        id="easyButton"
+                    >
+                        START EASY →
+                    </button>
+
+                    <span class="level-status" id="easyStatus">
+                        UNLOCKED
+                    </span>
+
+                </article>
+
+
+
+                <!-- MEDIUM -->
+                <article class="level-card medium">
+
+                    <div class="level-number">02</div>
+
+                    <span class="level-icon">⚡</span>
+
+                    <h3>MEDIUM MODE</h3>
+
+                    <p>
+                        Push your knowledge further.
+                    </p>
+
+                    <div class="level-details">
+
+                        <span>📝 10 Questions</span>
+
+                        <span>⏱ 20 sec / question</span>
+
+                    </div>
+
+                    <button
+                        onclick="startLevel('medium')"
+                        id="mediumButton"
+                    >
+                        START MEDIUM →
+                    </button>
+
+                    <span class="level-status" id="mediumStatus">
+                        🔒 LOCKED
+                    </span>
+
+                </article>
+
+
+
+                <!-- HARD -->
+                <article class="level-card hard">
+
+                    <div class="level-number">03</div>
+
+                    <span class="level-icon">🔥</span>
+
+                    <h3>HARD MODE</h3>
+
+                    <p>
+                        Only the best reach this level.
+                    </p>
+
+                    <div class="level-details">
+
+                        <span>📝 15 Questions</span>
+
+                        <span>⏱ 25 sec / question</span>
+
+                    </div>
+
+                    <button
+                        onclick="startLevel('hard')"
+                        id="hardButton"
+                    >
+                        START HARD →
+                    </button>
+
+                    <span class="level-status" id="hardStatus">
+                        🔒 LOCKED
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             TOPICS SECTION
+        ================================== -->
+        <section class="section topics-section" id="topics">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    EXPLORE YOUR INTERESTS
+                </span>
+
+                <h2>
+                    QUIZ <span>TOPICS</span>
+                </h2>
+
+                <p>
+                    Choose a topic or keep all topics selected.
+                </p>
+
+            </div>
+
+
+            <div class="topic-grid">
+
+
+                <button
+                    class="topic-card active"
+                    data-topic="All Topics"
+                    onclick="selectTopic('All Topics', this)"
+                >
+                    <span>🌐</span>
+                    <strong>All Topics</strong>
+                </button>
+
+
+                <button
+                    class="topic-card"
+                    data-topic="Programming"
+                    onclick="selectTopic('Programming', this)"
+                >
+                    <span>💻</span>
+                    <strong>Programming</strong>
+                </button>
+
+
+                <button
+                    class="topic-card"
+                    data-topic="Web Development"
+                    onclick="selectTopic('Web Development', this)"
+                >
+                    <span>🌍</span>
+                    <strong>Web Development</strong>
+                </button>
+
+
+                <button
+                    class="topic-card"
+                    data-topic="Artificial Intelligence"
+                    onclick="selectTopic('Artificial Intelligence', this)"
+                >
+                    <span>🤖</span>
+                    <strong>Artificial Intelligence</strong>
+                </button>
+
+
+                <button
+                    class="topic-card"
+                    data-topic="Data Science"
+                    onclick="selectTopic('Data Science', this)"
+                >
+                    <span>📊</span>
+                    <strong>Data Science</strong>
+                </button>
+
+
+                <button
+                    class="topic-card"
+                    data-topic="Database"
+                    onclick="selectTopic('Database', this)"
+                >
+                    <span>🗄️</span>
+                    <strong>Database</strong>
+                </button>
+
+
+                <button
+                    class="topic-card"
+                    data-topic="Computer Science"
+                    onclick="selectTopic('Computer Science', this)"
+                >
+                    <span>🖥️</span>
+                    <strong>Computer Science</strong>
+                </button>
+
+
+                <button
+                    class="topic-card"
+                    data-topic="Data Analytics"
+                    onclick="selectTopic('Data Analytics', this)"
+                >
+                    <span>📈</span>
+                    <strong>Data Analytics</strong>
+                </button>
+
+
+                <button
+                    class="topic-card"
+                    data-topic="Aptitude"
+                    onclick="selectTopic('Aptitude', this)"
+                >
+                    <span>🧠</span>
+                    <strong>Aptitude</strong>
+                </button>
+
+            </div>
+
+
+
+            <!-- SELECTED TOPIC INFO -->
+            <div
+                class="selected-topic-info"
+                id="selectedTopicInfo"
+            >
+
+                <div>
+
+                    <span class="section-label">
+                        CURRENT SELECTION
+                    </span>
+
+                    <h3 id="selectedTopicName">
+                        🌐 All Topics
+                    </h3>
+
+                    <p id="selectedTopicDescription">
+                        Practice questions from all available subjects.
+                    </p>
+
+                </div>
+
+
+                <div class="topic-question-count">
+
+                    <strong id="selectedTopicCount">
+                        0
+                    </strong>
+
+                    <span>QUESTIONS AVAILABLE</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             QUIZ SECTION
+        ================================== -->
+        <section
+            class="quiz-section section hidden"
+            id="quizSection"
+        >
+
+            <div class="quiz-top">
+
+                <div>
+
+                    <span
+                        class="section-label"
+                        id="quizLevelLabel"
+                    >
+                        LEVEL 01
+                    </span>
+
+                    <h2 id="quizTitle">
+                        EASY CHALLENGE
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="exit-btn"
+                    onclick="exitQuiz()"
+                >
+                    ✕ EXIT
+                </button>
+
+            </div>
+
+
+
+            <div class="quiz-progress-info">
+
+                <span id="questionCounter">
+                    QUESTION 1 / 5
+                </span>
+
+                <span id="timerText">
+                    ⏱ 15s
+                </span>
+
+            </div>
+
+
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill"
+                ></div>
+
+            </div>
+
+
+
+            <div class="question-card">
+
+                <div class="question-meta">
+
+                    <span id="questionTopic">
+                        PROGRAMMING
+                    </span>
+
+                    <span id="questionDifficulty">
+                        EASY
+                    </span>
+
+                </div>
+
+
+                <h2 id="questionText">
+                    Question will appear here
+                </h2>
+
+
+                <div
+                    class="options-grid"
+                    id="optionsContainer"
+                ></div>
+
+
+
+                <!-- EXPLANATION -->
+                <div
+                    class="explanation hidden"
+                    id="explanationBox"
+                >
+
+                    <strong id="feedbackTitle">
+                        Correct!
+                    </strong>
+
+                    <p id="explanationText"></p>
+
+                </div>
+
+
+
+                <button
+                    class="next-btn hidden"
+                    id="nextButton"
+                    onclick="nextQuestion()"
+                >
+                    NEXT QUESTION →
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             RESULT SECTION
+        ================================== -->
+        <section
+            class="result-section section hidden"
+            id="resultSection"
+        >
+
+            <div class="result-card">
+
+                <span
+                    class="result-icon"
+                    id="resultIcon"
+                >
+                    🏆
+                </span>
+
+
+                <span class="section-label">
+                    CHALLENGE COMPLETED
+                </span>
+
+
+                <h2 id="resultTitle">
+                    LEVEL COMPLETED!
+                </h2>
+
+
+                <p id="resultMessage">
+                    Great work!
+                </p>
+
+
+
+                <!-- SCORE -->
+                <div class="result-score">
+
+                    <h3 id="resultScore">
+                        0 / 5
+                    </h3>
+
+                    <p id="resultPercentage">
+                        0% Accuracy
+                    </p>
+
+                </div>
+
+
+
+                <!-- RESULT STATS -->
+                <div class="result-stats">
+
+                    <div>
+                        <strong id="correctAnswers">0</strong>
+                        <span>Correct</span>
+                    </div>
+
+                    <div>
+                        <strong id="wrongAnswers">0</strong>
+                        <span>Incorrect</span>
+                    </div>
+
+                    <div>
+                        <strong id="earnedXP">0</strong>
+                        <span>XP Earned</span>
+                    </div>
+
+                </div>
+
+
+
+                <p
+                    class="unlock-message"
+                    id="unlockMessage"
+                ></p>
+
+
+
+                <!-- PREMIUM PDF CERTIFICATE -->
+                <div
+                    id="certificateArea"
+                    class="certificate-area hidden"
+                >
+
+                    <div class="certificate-success-icon">
+                        🏆
+                    </div>
+
+                    <h3>
+                        CONGRATULATIONS!
+                    </h3>
+
+                    <p>
+                        You have successfully completed this challenge.
+                        Your achievement certificate is ready.
+                    </p>
+
+                    <button
+                        class="certificate-btn"
+                        onclick="downloadCertificate()"
+                    >
+                        🏅 DOWNLOAD PDF CERTIFICATE
+                    </button>
+
+                    <span class="certificate-note">
+                        PREMIUM DIGITAL CERTIFICATE
+                    </span>
+
+                </div>
+
+
+
+                <!-- RESULT ACTIONS -->
+                <div class="result-actions">
+
+                    <button
+                        class="primary-btn"
+                        onclick="restartQuiz()"
+                    >
+                        BACK TO ARENA
+                    </button>
+
+                    <button
+                        class="secondary-btn"
+                        onclick="retakeQuiz()"
+                    >
+                        RETAKE QUIZ
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+    <footer>
+
+        <div class="logo">
+            ⚡ QUIZ<span>MASTER</span>
+        </div>
+
+        <p>
+            Challenge your mind. Level up your knowledge.
+        </p>
+
+        <span>
+            © 2026 QuizMaster. Built for curious minds.
+        </span>
+
+    </footer>
+
+
+
+   
+<!-- =================================
+     JAVASCRIPT LIBRARIES
+================================== -->
+
+<!-- PDF Generation Library -->
+<script src="https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+
+<!-- Main JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
+
